@@ -1,0 +1,301 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Chamola Family</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins;
+}
+
+body{
+background:#0f1020;
+color:white;
+overflow-x:hidden;
+}
+
+/* NAV */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(0,0,0,0.4);
+padding:15px;
+z-index:10;
+}
+
+nav ul{
+display:flex;
+justify-content:center;
+gap:40px;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero h1{
+font-size:60px;
+color:#ffd86b;
+}
+
+section{
+padding:100px 10%;
+}
+
+/* FAMILY */
+
+.family{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+margin-top:40px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:30px;
+border-radius:15px;
+text-align:center;
+}
+
+.avatar{
+font-size:60px;
+margin-bottom:15px;
+}
+
+/* SCOOBY */
+
+.scooby{
+text-align:center;
+font-size:120px;
+margin-top:30px;
+}
+
+/* VIDEO */
+
+.video{
+text-align:center;
+}
+
+video{
+width:90%;
+max-width:400px;
+background:black;
+border-radius:15px;
+margin-top:20px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+background:#ff9d00;
+color:white;
+margin:10px;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#ffb84d;
+}
+
+/* STARS */
+
+#stars{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+opacity:0.8;
+animation:twinkle 4s infinite;
+}
+
+@keyframes twinkle{
+0%{opacity:0.2}
+50%{opacity:1}
+100%{opacity:0.2}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<nav>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#family">Family</a></li>
+<li><a href="#scooby">Scooby</a></li>
+<li><a href="#call">Video Call</a></li>
+</ul>
+</nav>
+
+<section class="hero" id="home">
+
+<h1>The Chamola Family</h1>
+<p>A place full of love ❤️</p>
+
+</section>
+
+<section id="family">
+
+<h2>Our Family</h2>
+
+<div class="family">
+
+<div class="card">
+<div class="avatar">👨</div>
+<h3>Om Prakash Chamola</h3>
+<p>The strong pillar of the family.</p>
+</div>
+
+<div class="card">
+<div class="avatar">👩</div>
+<h3>Vandana</h3>
+<p>The caring mother.</p>
+</div>
+
+<div class="card">
+<div class="avatar">🧑</div>
+<h3>Shaurya</h3>
+<p>The creator of this website.</p>
+</div>
+
+<div class="card">
+<div class="avatar">👧</div>
+<h3>Gora</h3>
+<p>The joyful sister.</p>
+</div>
+
+<div class="card">
+<div class="avatar">👵</div>
+<h3>Pitambari Devi</h3>
+<p>The wise grandmother.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="scooby">
+
+<h2>Scooby the Pug</h2>
+
+<div class="scooby">🐶</div>
+
+<p style="text-align:center;margin-top:10px;">
+Scooby is the adorable pug of the Chamola family.
+</p>
+
+</section>
+
+<section id="call" class="video">
+
+<h2>Family Video Call</h2>
+
+<video id="video" autoplay playsinline></video>
+
+<div>
+
+<button onclick="startCamera()">Start Camera</button>
+<button onclick="stopCamera()">Stop Camera</button>
+
+</div>
+
+</section>
+
+<script>
+
+/* STAR BACKGROUND */
+
+const stars=document.getElementById("stars")
+
+for(let i=0;i<200;i++){
+
+let star=document.createElement("div")
+star.className="star"
+
+star.style.left=Math.random()*100+"%"
+star.style.top=Math.random()*100+"%"
+
+star.style.animationDuration=(Math.random()*3+2)+"s"
+
+stars.appendChild(star)
+
+}
+
+/* CAMERA */
+
+let stream
+
+async function startCamera(){
+
+try{
+
+stream=await navigator.mediaDevices.getUserMedia({
+video:true,
+audio:true
+})
+
+document.getElementById("video").srcObject=stream
+
+}catch(e){
+
+alert("Camera permission needed")
+
+}
+
+}
+
+function stopCamera(){
+
+if(stream){
+
+stream.getTracks().forEach(track=>track.stop())
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
+```
